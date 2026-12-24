@@ -11,8 +11,8 @@ def make_shows():
 def check_criterion(text):
     """Tiêu chí "1" (giờ), "2" (ghế trống), "3" (phim); trả chuỗi đã bỏ khoảng trắng; sai thì ValueError."""
     criterion = text.strip()
-    if criterion not in ("1","2","3"):
-        raise ValueError("Tiêu chí phải là 1,2 hoặc 3")    
+    if criterion not in ("1", "2", "3"):
+        raise ValueError("Tiêu chí phải là 1, 2 hoặc 3")
     return criterion
 
 
@@ -25,10 +25,10 @@ def sort_shows(shows, criterion):
     """
     valid_criterion = check_criterion(criterion)
     if valid_criterion == "1":
-        return sorted(shows, key = lambda show: (show[2], show[3]))
+        return sorted(shows, key=lambda show: (show[2], show[3]))
     if valid_criterion == "2":
-        return sorted(shows, key = lambda show: (-show[4], show[2], show[3]))
-    return sorted(shows, key = lambda show: (show[1], show[2]))
+        return sorted(shows, key=lambda show: (-show[4], show[2], show[3]))
+    return sorted(shows, key=lambda show: (show[1], show[2]))
 
 
 def find_show(shows, code):
@@ -48,6 +48,7 @@ def book(shows, code, seats_text):
 
     if available_seats == 0:
         raise ValueError(f"Suất {show_code} đã hết vé")
+
     cleaned_seats = seats_text.strip()
     if not cleaned_seats.isdigit():
         raise ValueError(f"Số vé phải từ 1 đến {available_seats}")
